@@ -10,18 +10,21 @@ class MapScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final MapController controller = Get.put(MapController());
+    final theme = Theme.of(context);
 
     return Scaffold(
       appBar: AppBar(
         title: const Text('User Locations Map'),
-        backgroundColor: Colors.blue,
-        foregroundColor: Colors.white,
+        backgroundColor: theme.colorScheme.primary,
+        foregroundColor: theme.colorScheme.onPrimary,
         centerTitle: true,
         actions: [
           IconButton(
             onPressed: () => Get.toNamed('/users'),
             icon: const Icon(Icons.list),
-            style: IconButton.styleFrom(foregroundColor: Colors.white),
+            style: IconButton.styleFrom(
+              foregroundColor: theme.colorScheme.onPrimary,
+            ),
           ),
         ],
       ),
@@ -53,102 +56,121 @@ class MapScreen extends StatelessWidget {
             right: 16,
             child: Obx(() {
               final users = controller.displayedUsers.toList();
-              return SizedBox(
+              return Container(
                 height: 100,
-                child: Card(
-                  elevation: 4,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 12.0,
-                          vertical: 6.0,
-                        ),
-                        child: Row(
-                          children: [
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 8,
-                                vertical: 2,
-                              ),
-                              decoration: BoxDecoration(
-                                color: Colors.blue,
-                                borderRadius: BorderRadius.circular(6),
-                              ),
-                              child: const Text(
-                                'Active Users',
-                                style: TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 12,
-                                  color: Colors.white,
-                                ),
-                              ),
-                            ),
-                            const Spacer(),
-                            TextButton(
-                              onPressed: () => Get.toNamed('/users'),
-                              style: TextButton.styleFrom(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 8,
-                                  vertical: 2,
-                                ),
-                                minimumSize: Size.zero,
-                                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                              ),
-                              child: const Text(
-                                'View All',
-                                style: TextStyle(fontSize: 10),
-                              ),
-                            ),
-                          ],
-                        ),
+                decoration: BoxDecoration(
+                  color: theme.colorScheme.surface,
+                  borderRadius: BorderRadius.circular(16),
+                  boxShadow: [
+                    BoxShadow(
+                      color: theme.shadowColor.withOpacity(0.1),
+                      blurRadius: 8,
+                      offset: const Offset(0, 2),
+                    ),
+                  ],
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16.0,
+                        vertical: 8.0,
                       ),
-                      Expanded(
-                        child: ListView.builder(
-                          scrollDirection: Axis.horizontal,
-                          padding: const EdgeInsets.symmetric(horizontal: 8),
-                          itemCount: users.length,
-                          itemBuilder: (context, index) {
-                            final user = users[index];
-                            return Container(
-                              width: 60,
-                              margin: const EdgeInsets.only(right: 6),
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  CircleAvatar(
+                      child: Row(
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 4,
+                            ),
+                            decoration: BoxDecoration(
+                              color: theme.colorScheme.primary,
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Text(
+                              'Active Users',
+                              style: TextStyle(
+                                fontWeight: FontWeight.w600,
+                                fontSize: 12,
+                                color: theme.colorScheme.onPrimary,
+                              ),
+                            ),
+                          ),
+                          const Spacer(),
+                          TextButton(
+                            onPressed: () => Get.toNamed('/users'),
+                            style: TextButton.styleFrom(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 4,
+                              ),
+                              minimumSize: Size.zero,
+                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                            ),
+                            child: Text(
+                              'View All',
+                              style: TextStyle(
+                                fontSize: 10,
+                                color: theme.colorScheme.primary,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Expanded(
+                      child: ListView.builder(
+                        scrollDirection: Axis.horizontal,
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        itemCount: users.length,
+                        itemBuilder: (context, index) {
+                          final user = users[index];
+                          return Container(
+                            width: 60,
+                            margin: const EdgeInsets.only(right: 8),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Container(
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    border: Border.all(
+                                      color: theme.colorScheme.primary
+                                          .withOpacity(0.2),
+                                      width: 2,
+                                    ),
+                                  ),
+                                  child: CircleAvatar(
                                     radius: 16,
                                     backgroundImage: NetworkImage(
                                       user.profileImageUrl,
                                     ),
+                                    backgroundColor: theme.colorScheme.surface,
                                   ),
-                                  const SizedBox(height: 2),
-                                  Flexible(
-                                    child: Text(
-                                      user.name.split(' ').first,
-                                      style: const TextStyle(
-                                        fontSize: 8,
-                                        fontWeight: FontWeight.w600,
-                                        color: Colors.black87,
-                                      ),
-                                      textAlign: TextAlign.center,
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
+                                ),
+                                const SizedBox(height: 4),
+                                Flexible(
+                                  child: Text(
+                                    user.name.split(' ').first,
+                                    style: TextStyle(
+                                      fontSize: 8,
+                                      fontWeight: FontWeight.w600,
+                                      color: theme.colorScheme.onSurface,
                                     ),
+                                    textAlign: TextAlign.center,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
                                   ),
-                                ],
-                              ),
-                            );
-                          },
-                        ),
+                                ),
+                              ],
+                            ),
+                          );
+                        },
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               );
             }),
@@ -158,19 +180,36 @@ class MapScreen extends StatelessWidget {
             bottom: 120,
             right: 16,
             child: Obx(
-              () => FloatingActionButton(
-                onPressed: controller.getCurrentLocation,
-                backgroundColor: Colors.blue,
-                child: controller.isGettingLocation.value
-                    ? const SizedBox(
-                        width: 20,
-                        height: 20,
-                        child: CircularProgressIndicator(
-                          color: Colors.white,
-                          strokeWidth: 2,
+              () => Container(
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  boxShadow: [
+                    BoxShadow(
+                      color: theme.shadowColor.withOpacity(0.2),
+                      blurRadius: 8,
+                      offset: const Offset(0, 2),
+                    ),
+                  ],
+                ),
+                child: FloatingActionButton(
+                  onPressed: controller.getCurrentLocation,
+                  backgroundColor: theme.colorScheme.primary,
+                  elevation: 0,
+                  child: controller.isGettingLocation.value
+                      ? SizedBox(
+                          width: 20,
+                          height: 20,
+                          child: CircularProgressIndicator(
+                            color: theme.colorScheme.onPrimary,
+                            strokeWidth: 2,
+                          ),
+                        )
+                      : Icon(
+                          Icons.my_location,
+                          size: 20,
+                          color: theme.colorScheme.onPrimary,
                         ),
-                      )
-                    : const Icon(Icons.my_location, size: 20),
+                ),
               ),
             ),
           ),
@@ -180,10 +219,27 @@ class MapScreen extends StatelessWidget {
             right: 16,
             child: Obx(
               () => controller.polylines.isNotEmpty
-                  ? FloatingActionButton(
-                      onPressed: controller.clearRoute,
-                      backgroundColor: Colors.red,
-                      child: const Icon(Icons.clear, size: 20),
+                  ? Container(
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.red.withOpacity(0.2),
+                            blurRadius: 8,
+                            offset: const Offset(0, 2),
+                          ),
+                        ],
+                      ),
+                      child: FloatingActionButton(
+                        onPressed: controller.clearRoute,
+                        backgroundColor: Colors.red,
+                        elevation: 0,
+                        child: const Icon(
+                          Icons.clear,
+                          size: 20,
+                          color: Colors.white,
+                        ),
+                      ),
                     )
                   : const SizedBox.shrink(),
             ),
@@ -196,21 +252,28 @@ class MapScreen extends StatelessWidget {
             child: Obx(() {
               if (controller.routeStartUser.value != null &&
                   controller.routeEndUser.value != null) {
-                return Card(
-                  elevation: 4,
-                  shape: RoundedRectangleBorder(
+                return Container(
+                  decoration: BoxDecoration(
+                    color: theme.colorScheme.surface,
                     borderRadius: BorderRadius.circular(16),
+                    boxShadow: [
+                      BoxShadow(
+                        color: theme.shadowColor.withOpacity(0.1),
+                        blurRadius: 8,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
                   ),
                   child: Padding(
-                    padding: const EdgeInsets.all(12.0),
+                    padding: const EdgeInsets.all(16.0),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Container(
                           padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 4,
+                            horizontal: 12,
+                            vertical: 6,
                           ),
                           decoration: BoxDecoration(
                             color: Colors.green.withOpacity(0.1),
@@ -224,11 +287,11 @@ class MapScreen extends StatelessWidget {
                                 size: 16,
                                 color: Colors.green,
                               ),
-                              const SizedBox(width: 4),
+                              const SizedBox(width: 6),
                               Text(
                                 'Route Active',
                                 style: const TextStyle(
-                                  fontWeight: FontWeight.bold,
+                                  fontWeight: FontWeight.w600,
                                   fontSize: 13,
                                   color: Colors.green,
                                 ),
@@ -238,12 +301,12 @@ class MapScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 12),
                         Container(
-                          padding: const EdgeInsets.all(8),
+                          padding: const EdgeInsets.all(12),
                           decoration: BoxDecoration(
-                            color: Colors.grey.withOpacity(0.05),
+                            color: theme.colorScheme.surface,
                             borderRadius: BorderRadius.circular(12),
                             border: Border.all(
-                              color: Colors.grey.withOpacity(0.2),
+                              color: theme.dividerColor.withOpacity(0.2),
                             ),
                           ),
                           child: Row(
@@ -251,23 +314,24 @@ class MapScreen extends StatelessWidget {
                               Expanded(
                                 child: Row(
                                   children: [
-                                    CircleAvatar(
-                                      radius: 12,
-                                      backgroundColor: Colors.green.withOpacity(
-                                        0.2,
+                                    Container(
+                                      padding: const EdgeInsets.all(6),
+                                      decoration: BoxDecoration(
+                                        color: Colors.green.withOpacity(0.1),
+                                        shape: BoxShape.circle,
                                       ),
                                       child: const Icon(
-                                        Icons.location_on,
+                                        Icons.play_arrow,
                                         color: Colors.green,
-                                        size: 14,
+                                        size: 16,
                                       ),
                                     ),
-                                    const SizedBox(width: 6),
+                                    const SizedBox(width: 8),
                                     Expanded(
                                       child: Text(
                                         controller.routeStartUser.value!.name,
                                         style: const TextStyle(
-                                          fontSize: 11,
+                                          fontSize: 12,
                                           fontWeight: FontWeight.w500,
                                         ),
                                       ),
@@ -276,29 +340,30 @@ class MapScreen extends StatelessWidget {
                                 ),
                               ),
                               const Padding(
-                                padding: EdgeInsets.symmetric(horizontal: 8),
-                                child: Icon(Icons.arrow_forward, size: 16),
+                                padding: EdgeInsets.symmetric(horizontal: 12),
+                                child: Icon(Icons.arrow_forward, size: 18),
                               ),
                               Expanded(
                                 child: Row(
                                   children: [
-                                    CircleAvatar(
-                                      radius: 12,
-                                      backgroundColor: Colors.red.withOpacity(
-                                        0.2,
+                                    Container(
+                                      padding: const EdgeInsets.all(6),
+                                      decoration: BoxDecoration(
+                                        color: Colors.red.withOpacity(0.1),
+                                        shape: BoxShape.circle,
                                       ),
                                       child: const Icon(
-                                        Icons.location_on,
+                                        Icons.flag,
                                         color: Colors.red,
-                                        size: 14,
+                                        size: 16,
                                       ),
                                     ),
-                                    const SizedBox(width: 6),
+                                    const SizedBox(width: 8),
                                     Expanded(
                                       child: Text(
                                         controller.routeEndUser.value!.name,
                                         style: const TextStyle(
-                                          fontSize: 11,
+                                          fontSize: 12,
                                           fontWeight: FontWeight.w500,
                                         ),
                                       ),
@@ -324,17 +389,40 @@ class MapScreen extends StatelessWidget {
             right: 0,
             child: Obx(
               () => controller.isLoading.value
-                  ? const LinearProgressIndicator()
+                  ? LinearProgressIndicator(color: theme.colorScheme.primary)
                   : const SizedBox.shrink(),
             ),
           ),
         ],
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => Get.toNamed('/users'),
-        backgroundColor: Colors.blue,
-        icon: const Icon(Icons.people, size: 20),
-        label: const Text('Users'),
+      floatingActionButton: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(28),
+          boxShadow: [
+            BoxShadow(
+              color: theme.shadowColor.withOpacity(0.2),
+              blurRadius: 8,
+              offset: const Offset(0, 2),
+            ),
+          ],
+        ),
+        child: FloatingActionButton.extended(
+          onPressed: () => Get.toNamed('/users'),
+          backgroundColor: theme.colorScheme.primary,
+          elevation: 0,
+          icon: Icon(
+            Icons.people,
+            size: 20,
+            color: theme.colorScheme.onPrimary,
+          ),
+          label: Text(
+            'Users',
+            style: TextStyle(
+              color: theme.colorScheme.onPrimary,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ),
       ),
     );
   }
