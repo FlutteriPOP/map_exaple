@@ -1,0 +1,27 @@
+name: map_exaple
+description: "A new Flutter project."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.11.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+  get: ^4.6.6
+  google_maps_flutter: ^2.5.3
+  geolocator: ^14.0.2
+  permission_handler: ^12.0.1
+  cached_network_image: ^3.3.1
+  flutter_polyline_points: ^3.1.0
+  http: ^1.2.1
+  shadcn_ui: ^0.53.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
